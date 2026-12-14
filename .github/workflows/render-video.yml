@@ -15,10 +15,8 @@ jobs:
       - name: Ekstrak file ZIP otomatis
         run: unzip -o ohakubarutau-diorama.zip
 
-      - name: Perbaiki fungsi Easing & memori Chromium
-        run: |
-          sed -i 's/Easing\.expo/Easing.exp/g; s/Easing\.sine/Easing.sin/g' ohakubarutau-diorama/src/components/3d/*.tsx
-          echo "Config.setChromiumFlags({ 'disable-dev-shm-usage': true });" >> ohakubarutau-diorama/remotion.config.ts
+      - name: Perbaiki fungsi Easing
+        run: sed -i 's/Easing\.expo/Easing.exp/g; s/Easing\.sine/Easing.sin/g' ohakubarutau-diorama/src/components/3d/*.tsx
 
       - name: Siapkan Node.js
         uses: actions/setup-node@v4
