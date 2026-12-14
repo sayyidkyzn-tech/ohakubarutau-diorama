@@ -6,7 +6,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Ambil file dari repositori
@@ -14,6 +14,11 @@ jobs:
 
       - name: Ekstrak file ZIP otomatis
         run: unzip -o ohakubarutau-diorama.zip
+
+      - name: Perbaiki fungsi Easing & memori Chromium
+        run: |
+          sed -i 's/Easing\.expo/Easing.exp/g; s/Easing\.sine/Easing.sin/g' ohakubarutau-diorama/src/components/3d/*.tsx
+          echo "Config.setChromiumFlags({ 'disable-dev-shm-usage': true });" >> ohakubarutau-diorama/remotion.config.ts
 
       - name: Siapkan Node.js
         uses: actions/setup-node@v4
@@ -34,10 +39,10 @@ jobs:
           npx remotion render src/index.ts PublicIslamDiorama out/public-islam-55s.mp4 \
             --gl=swangle \
             --codec=h264 \
-            --crf=18 \
+            --crf=20 \
             --pixel-format=yuv420p \
-            --concurrency=2 \
-            --timeout=120000
+            --concurrency=1 \
+            --timeout=240000
 
       - name: Simpan hasil video
         uses: actions/upload-artifact@v4
