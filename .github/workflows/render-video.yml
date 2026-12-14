@@ -1,0 +1,47 @@
+name: Render Remotion 3D Diorama
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Ambil file dari repositori
+        uses: actions/checkout@v4
+
+      - name: Ekstrak file ZIP otomatis
+        run: unzip -o ohakubarutau-diorama.zip
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instal library proyek
+        working-directory: ohakubarutau-diorama
+        run: npm install --legacy-peer-deps
+
+      - name: Siapkan browser render Remotion
+        working-directory: ohakubarutau-diorama
+        run: npx remotion browser ensure
+
+      - name: Render Video MP4 (1080x1920, 55 Detik)
+        working-directory: ohakubarutau-diorama
+        run: |
+          npx remotion render src/index.ts PublicIslamDiorama out/public-islam-55s.mp4 \
+            --gl=swangle \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --concurrency=2 \
+            --timeout=120000
+
+      - name: Simpan hasil video
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-islam-55s-mp4
+          path: ohakubarutau-diorama/out/public-islam-55s.mp4
+          retention-days: 7
